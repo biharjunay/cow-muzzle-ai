@@ -35,7 +35,7 @@ class _ShellState extends State<Shell> {
       ])),
       actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Cancel')),FilledButton(onPressed:(){if(key.currentState!.validate())Navigator.pop(ctx,true);},child:const Text('Save'))],
     ));
-    if(ok==true&&mounted)setState(()=>{cows.add(Cow(id.text.trim(),name.text.trim(),breed.text.trim().isEmpty?'Not specified':breed.text.trim()));tab=2;});
+    if(ok==true&&mounted){setState(() { cows.add(Cow(id.text.trim(),name.text.trim(),breed.text.trim().isEmpty?'Not specified':breed.text.trim())); tab=2; });}
     id.dispose();name.dispose();breed.dispose();
   }
   @override Widget build(BuildContext context)=>Scaffold(
