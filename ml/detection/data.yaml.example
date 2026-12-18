@@ -1,0 +1,7 @@
+# Copy to data.yaml and replace the path with your local dataset root.
+path: ./your-dataset
+train: images/train
+val: images/val
+
+names:
+  0: muzzle
