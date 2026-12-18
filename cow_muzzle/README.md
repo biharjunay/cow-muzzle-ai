@@ -1,17 +1,23 @@
-# cow_muzzle
+# Muzzle ID — Flutter app
 
-A new Flutter project.
+Flutter Android application prototype for offline cattle muzzle identification.
 
-## Getting Started
+## Run locally
 
-This project is a starting point for a Flutter application.
+```bash
+cd cow_muzzle
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Current screens
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Home dashboard and herd overview.
+- Identify screen with camera capture and gallery image selection.
+- My cows screen with a simple cow registration form.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Cow records currently live in memory and reset when the app restarts. The identification action is deliberately disabled behind an explanatory message until trained detector and embedding models are added. No fake identification result is displayed.
+
+## AI integration status
+
+The app currently captures/selects an image only. It does not yet perform muzzle detection or biometric matching. Train the models using the [ML guide](../ml/README.md), convert them to LiteRT-compatible artifacts, and then implement the local inference and SQLite template storage layers.
