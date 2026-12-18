@@ -2,7 +2,7 @@
 
 Offline cattle identification using muzzle-pattern biometrics on Android.
 
-**Status:** Research and prototype planning. No trained model or production accuracy claim is included yet.
+**Status:** Flutter UI prototype and initial ML training pipeline are implemented on the `feature/cow-identification-and-ml-pipeline` branch. Trained model weights and production accuracy claims are not included yet.
 
 ## Project goal
 
@@ -70,6 +70,14 @@ cow-muzzle-ai/
 ## Important limitations
 
 Muzzle appearance can vary with lighting, pose, focus, dirt, moisture, age, and camera quality. Images from the same capture session must not leak across training and test splits. Report results on cows and sessions not used for training, and do not present a match as certain unless validation supports it.
+
+## Implementation
+
+- Flutter app: `cow_muzzle/` — dashboard, cow registration prototype, camera/gallery image selection, and identification placeholder.
+- ML workspace: `ml/` — MobileNetV3 + ArcFace embedding trainer, ONNX export utility, and optional YOLO11n muzzle detector training.
+- Start with the [ML training guide](ml/README.md), then follow the [Android app guide](docs/ANDROID_APP.md).
+
+The current Flutter cow records are in-memory prototype data. Recognition is intentionally disabled until real detector and embedding model files are trained, converted, validated, and integrated. The app currently selects a still image; it is not a continuous live-camera inference implementation.
 
 ## Documentation
 
