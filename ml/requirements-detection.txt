@@ -1,0 +1,2 @@
+# Optional detector training dependency. Review Ultralytics licensing before use.
+ultralytics>=8.3
