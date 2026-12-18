@@ -55,3 +55,11 @@ Thumbs.db
 *.key
 *.keystore
 *.jks
+
+# ML datasets and generated model artifacts
+ml/data/
+ml/artifacts/
+*.pt
+*.pth
+*.onnx
+*.tflite
