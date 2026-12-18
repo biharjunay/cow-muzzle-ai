@@ -37,6 +37,6 @@ ONNX is intermediate, not the Android model. Convert through a supported LiteRT/
 
 ## Separate detector stage
 
-This trainer expects a cropped muzzle. It does not locate a muzzle in a full camera image. Train a separate detector from bounding-box annotations, then chain detector → crop/preprocess → embedding encoder. Verify detector license and mobile runtime support.
+The embedding trainer expects cropped muzzles. To detect a muzzle in a full camera image, see [detection training](detection/README.md). This uses a separate detector and a separate dataset with bounding-box annotations. Review detector license and mobile runtime compatibility before bundling.
 
 Evaluate Rank-1, TAR at fixed FAR, FAR/FRR, unknown-cow rejection, and phone latency. Calibrate similarity and top-two margin thresholds on validation only. Return **Unknown** when evidence is insufficient.
