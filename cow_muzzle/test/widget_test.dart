@@ -6,8 +6,8 @@ void main() {
     await tester.pumpWidget(const MuzzleApp());
     expect(find.text('MUZZLE ID'), findsOneWidget);
     expect(find.text('Identify a cow'), findsOneWidget);
-    await tester.tap(find.text('My cows'));
+    await tester.tap(find.text('My cows').first);
     await tester.pumpAndSettle();
-    expect(find.text('My cows'), findsOneWidget);
+    expect(find.text('Your registered herd'), findsOneWidget);
   });
 }
